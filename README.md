@@ -1,20 +1,113 @@
-# AM Oberflächentechnik – Updates
+# AM Oberflächentechnik – Auftragsplanung & Kalkulation
 
-Dieses Repository enthält **nur die fertigen, signierten Versionen** des AM-Clients
-(Auftragsplanung & Kalkulation) und der Datenbank-Schemata. Der Quellcode liegt in
-einem privaten Repository.
+Installationsprogramm, Updates und Datenbank für den **AM-Client**: Aufträge planen,
+Beschichtungspreise kalkulieren, mehrere Arbeitsplätze mit einer gemeinsamen Datenbank.
 
-**Download:** unter [Releases](../../releases/latest) – `AM-Client-<Version>.exe`.
+> **Download:** [**AM-Setup.exe** (neueste Version)](https://github.com/lucerado-labs/am-ap-updates/releases/latest/download/AM-Setup.exe)
+> · [Alle Versionen und Versionshinweise](https://github.com/lucerado-labs/am-ap-updates/releases)
 
-Installierte AM-Clients und der Datenbank-Dienst `aktualisierung` holen sich neue
-Versionen automatisch. Jede Version enthält:
+---
 
-| Datei | Inhalt |
+## Überblick
+
+```
+ Arbeitsplätze (Windows)                       Datenbankserver (Docker)
+┌─────────────────────────┐   Netzwerk,       ┌──────────────────────────────┐
+│ AM-Client  (Büro)       │   Port 5432       │ datenbank      PostgreSQL 16 │
+│ AM-Client  (Büro)       │ ────────────────► │ sicherung      täglich 22:30 │
+│ AM-Client  (Produktion) │                   │ aktualisierung Updates       │
+└─────────────────────────┘                   └──────────────────────────────┘
+```
+
+- **AM-Client** – das Programm für jeden Arbeitsplatz. Läuft auch **offline** weiter, wenn die
+  Datenbank kurz nicht erreichbar ist, und gleicht danach automatisch ab.
+- **Datenbankserver** – eine Docker-Compose-Datei auf **einem** Rechner (Docker Desktop, Server oder NAS).
+- **Updates** kommen für beides **automatisch** und sind digital signiert.
+
+## 1. Programm installieren (jeder Arbeitsplatz)
+
+1. [**AM-Setup.exe**](https://github.com/lucerado-labs/am-ap-updates/releases/latest/download/AM-Setup.exe) herunterladen und starten.
+   Warnt Windows („Der Computer wurde durch Windows geschützt“): **Weitere Informationen → Trotzdem ausführen**.
+2. **Jetzt installieren?** → **Ja**. Installiert wird für den angemeldeten Windows-Benutzer,
+   Administratorrechte sind nicht nötig.
+3. **Ordner „Datenbankserver“ anlegen?**
+   - **Nein** auf normalen Arbeitsplätzen.
+   - **Ja** nur auf dem Rechner, auf dem die Datenbank laufen soll (siehe Abschnitt 2).
+4. Programm starten. Auf der Anmeldeseite unter **Datenbank → ändern** den Datenbankserver eintragen
+   (Rechnername oder IP, z. B. `192.168.1.50`; auf demselben Rechner: `localhost`).
+5. Mit Benutzername und Startpasswort anmelden und ein eigenes Passwort wählen.
+
+Danach gibt es „**AM Auftragsplanung**“ im Startmenü und auf dem Desktop.
+
+**Mehrere PCs ohne Fragen (Skript/Gruppenrichtlinie):**
+```
+AM-Setup.exe --still                     nur das Programm
+AM-Setup.exe --still --datenbankserver   zusätzlich Ordner „Datenbankserver“
+```
+
+**Deinstallieren:** Windows-Einstellungen → Apps → „AM Oberflächentechnik – Auftragsplanung“.
+
+## 2. Datenbankserver einrichten (einmal)
+
+Voraussetzung: [Docker Desktop](https://www.docker.com/products/docker-desktop/) oder Docker auf einem
+Server/NAS (Docker Compose ab 2.23), erreichbar für die Arbeitsplätze auf Port 5432.
+
+1. `AM-Setup.exe` auf diesem Rechner ausführen und bei **„Ordner Datenbankserver anlegen?“** **Ja** wählen.
+   Der Ordner öffnet sich am Ende automatisch
+   (`%LOCALAPPDATA%\Programs\AM-Oberflaechentechnik\Datenbankserver`).
+   *Tipp:* Für den Dauerbetrieb den Ordner an einen festen Ort kopieren, z. B. `C:\AM-Datenbank`.
+2. Im Ordner PowerShell öffnen (Explorer-Adresszeile: `powershell` + Enter) und starten:
+   ```
+   docker compose up -d
+   ```
+   Beim ersten Start werden Datenbank, Rechte und Konten angelegt.
+   Alternativ in **Portainer**: *Stacks → Add stack → Web editor* → Inhalt von `docker-compose.yml` einfügen → *Deploy*.
+
+### Standardzugangsdaten
+
+| Anmeldename | Rolle | Startpasswort |
+|---|---|---|
+| `administrator` | Administrator (inkl. Benutzerverwaltung) | `AM-Admin-2026` |
+| `rahul`, `linda`, `leon`, `kevin` | Büro | `AM-Start-2026` |
+| `produktion-oben`, `produktion-unten` | Produktion (nur Auftragsstatus) | `AM-Start-2026` |
+
+Bei der **ersten Anmeldung muss jeder ein eigenes Passwort wählen.**
+Für den Echtbetrieb **vor dem ersten Start** eigene Passwörter setzen: `.env.beispiel` als `.env`
+speichern und ausfüllen (oder in Portainer als *Environment variables*). Details im Ordner:
+`STANDARD-ZUGANGSDATEN.md`, `LIESMICH.md`.
+
+## 3. Updates
+
+| | Wie |
 |---|---|
-| `version.json` | Versionsnummer, Prüfsummen (SHA-256) und Adressen aller Dateien |
-| `version.json.sig` | Ed25519-Signatur von `version.json` |
-| `AM-Client-<Version>.exe` | Windows-Programm |
-| `am-schema-<Nr>.sql` | Datenbank-Schema (wird nur mit gültiger Signatur eingespielt) |
+| **Programm** | prüft regelmäßig, lädt im Hintergrund, spielt **beim nächsten Programmstart** still ein. Danach zeigt es einmal an, was neu ist. |
+| **Datenbank** | Dienst `aktualisierung` prüft alle 6 Stunden, **sichert vorher** und spielt neue Versionen in einem Schritt ein. |
+| **Sicherheit** | Jede Version ist mit Ed25519 signiert (`version.json.sig`) und über SHA-256-Prüfsummen (`version.json`) abgesichert. Ohne gültige Signatur wird nichts eingespielt; ältere Versionen nie. |
 
-Eingespielt wird nur, was mit dem passenden Schlüssel signiert ist und dessen Prüfsumme stimmt.
-Releases werden ausschließlich automatisch von GitHub Actions angelegt – bitte hier nichts von Hand ändern.
+Abschalten (falls gewünscht): Programm – `"updates": false` in `%APPDATA%\AM-Oberflaechentechnik\client.json`;
+Datenbank – `AM_AUTO_UPDATE=aus`.
+
+**Von Version 2.0.x:** einmalig `AM-Setup.exe` ausführen – ältere Versionen haben noch keine Update-Funktion.
+
+## 4. Hilfe bei Problemen
+
+| Problem | Lösung |
+|---|---|
+| Anmeldung: „Datenbankserver nicht erreichbar“ | Läuft Docker/der Container (`docker compose ps`)? Stimmt Rechnername/IP? Firewall auf dem Datenbank-Rechner: Port 5432 im Firmennetz freigeben. |
+| „Benutzername oder Passwort falsch“ | Beim ersten Mal das Startpasswort verwenden. Passwort vergessen: der Administrator setzt es unter *Verwaltung → Passwort setzen* neu. |
+| Leiste unten rechts zeigt „Offline“ | Weiterarbeiten ist möglich. Änderungen werden gespeichert und übertragen, sobald die Datenbank wieder da ist. Konflikte erscheinen unter „⚠“. |
+| Protokoll des Programms | `%LOCALAPPDATA%\AM-Oberflaechentechnik\client.log` |
+| Protokoll der Datenbank | im Datenbank-Ordner: `docker compose logs datenbank` bzw. `… aktualisierung` |
+| Sicherungen holen | `docker cp am-sicherung:/sicherungen ./sicherungen` |
+
+## Inhalt eines Releases
+
+| Datei | Zweck |
+|---|---|
+| `AM-Setup.exe` | Installationsprogramm (enthält den AM-Client und die Dateien für den Datenbankserver) |
+| `AM-Client-<Version>.exe` | Programmdatei für automatische Updates |
+| `am-schema-<Nr>.sql` | Datenbank-Schema für automatische Datenbank-Updates |
+| `version.json` / `version.json.sig` | Manifest mit Prüfsummen und Versionshinweisen / Signatur |
+
+Releases werden ausschließlich automatisch von GitHub Actions erzeugt. Der Quellcode liegt in einem
+privaten Repository. Fragen: Paradise Server IT Solutions.
