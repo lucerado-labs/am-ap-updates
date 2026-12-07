@@ -45,7 +45,11 @@ AM-Setup.exe --still                     nur das Programm
 AM-Setup.exe --still --datenbankserver   zusätzlich Ordner „Datenbankserver“
 ```
 
-**Deinstallieren:** Windows-Einstellungen → Apps → „AM Oberflächentechnik – Auftragsplanung“.
+**Deinstallieren:** Windows-Einstellungen → Apps → „AM Oberflächentechnik – Auftragsplanung“ → Deinstallieren
+(oder `AM-Setup.exe --deinstallieren`). Entfernt wird alles, was das Programm auf dem PC angelegt hat:
+Programm, Verknüpfungen, Eintrag unter „Apps“, Einstellungen, Offline-Speicher, Anmeldedaten und Protokoll.
+Gibt es noch nicht übertragene Offline-Änderungen, warnt die Deinstallation vorher. Ein Ordner „Datenbankserver“
+mit eigener `.env` wird vorher auf den Desktop gesichert. Die zentrale Datenbank bleibt unberührt.
 
 ## 2. Datenbankserver einrichten (einmal)
 
