@@ -89,6 +89,16 @@ Datenbank – `AM_AUTO_UPDATE=aus`.
 
 **Von Version 2.0.x:** einmalig `AM-Setup.exe` ausführen – ältere Versionen haben noch keine Update-Funktion.
 
+Liegt ein Update bereit, zeigt ein **grüner Punkt am Zahnrad** oben rechts das an. Unter **Zahnrad → Updates** stehen die installierte Version, was neu ist, und der Knopf **„Nach Updates suchen“**.
+
+### Zurück auf eine ältere Version
+
+Alle Versionen bleiben unter [Releases](https://github.com/lucerado-labs/am-ap-updates/releases) verfügbar.
+Tritt nach einem Update ein Fehler auf: beim gewünschten älteren Release `AM-Setup.exe` herunterladen und starten
+(ab Version 2.2.0). Der Installer erkennt die neuere Version, fragt nach und installiert die ältere.
+Automatische Updates **überspringen danach die fehlerhafte Version** und setzen erst mit der nächsten
+Version (Fehlerbehebung) wieder ein. Ohne Fragen: `AM-Setup.exe --still --downgrade`.
+
 ## 4. Hilfe bei Problemen
 
 | Problem | Lösung |
