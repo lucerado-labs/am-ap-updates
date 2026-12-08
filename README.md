@@ -56,6 +56,8 @@ mit eigener `.env` wird vorher auf den Desktop gesichert. Die zentrale Datenbank
 Voraussetzung: [Docker Desktop](https://www.docker.com/products/docker-desktop/) oder Docker auf einem
 Server/NAS (Docker Compose ab 2.23), erreichbar für die Arbeitsplätze auf Port 5432.
 
+**Proxmox:** Schritt-für-Schritt-Anleitung (Debian-VM ohne Desktop, Docker installieren, Ordner kopieren, starten): [ANLEITUNG-PROXMOX.md](ANLEITUNG-PROXMOX.md)
+
 1. `AM-Setup.exe` auf diesem Rechner ausführen und bei **„Ordner Datenbankserver anlegen?“** **Ja** wählen.
    Der Ordner öffnet sich am Ende automatisch
    (`%LOCALAPPDATA%\Programs\AM-Oberflaechentechnik\Datenbankserver`).
