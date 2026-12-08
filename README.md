@@ -41,6 +41,11 @@ Beschichtungspreise kalkulieren, mehrere Arbeitsplätze mit einer gemeinsamen Da
 
 Danach gibt es „**AM Auftragsplanung**“ im Startmenü und auf dem Desktop.
 
+**Mehrere Benutzer an einem PC gleichzeitig** (ab 2.5.0): Startmenü „**AM Auftragsplanung (weiterer Benutzer)**“
+öffnet einen eigenen Client mit eigener Anmeldung (auch im Programm: Zahnrad → „Fenster & Benutzer“). Wer das immer
+möchte: dort „Bei jedem Programmstart einen eigenen Client öffnen“ anhaken. Ein Konto kann nur in einem Client
+gleichzeitig angemeldet sein.
+
 **Mehrere PCs ohne Fragen (Skript/Gruppenrichtlinie):**
 ```
 AM-Setup.exe --still --server dbserver                  Programm, Datenbankserver eintragen
