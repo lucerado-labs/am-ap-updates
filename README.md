@@ -28,21 +28,24 @@ Beschichtungspreise kalkulieren, mehrere Arbeitsplätze mit einer gemeinsamen Da
 
 1. [**AM-Setup.exe**](https://github.com/lucerado-labs/am-ap-updates/releases/latest/download/AM-Setup.exe) herunterladen und starten.
    Warnt Windows („Der Computer wurde durch Windows geschützt“): **Weitere Informationen → Trotzdem ausführen**.
-2. **Jetzt installieren?** → **Ja**. Installiert wird für den angemeldeten Windows-Benutzer,
-   Administratorrechte sind nicht nötig.
+2. **Installationsordner:** Vorschlag übernehmen oder über **Durchsuchen …** einen anderen Ordner wählen
+   (ein Unterordner `AM-Oberflaechentechnik` wird angehängt) → **Installieren**. Installiert wird für den
+   angemeldeten Windows-Benutzer, Administratorrechte sind nicht nötig.
 3. **Ordner „Datenbankserver“ anlegen?**
-   - **Nein** auf normalen Arbeitsplätzen.
-   - **Ja** nur auf dem Rechner, auf dem die Datenbank laufen soll (siehe Abschnitt 2).
-4. Programm starten. Auf der Anmeldeseite unter **Datenbank → ändern** den Datenbankserver eintragen
-   (Rechnername oder IP, z. B. `192.168.1.50`; auf demselben Rechner: `localhost`).
-5. Mit Benutzername und Startpasswort anmelden und ein eigenes Passwort wählen.
+   - **Ja** nur auf dem Rechner, auf dem die Datenbank mit Docker Desktop laufen soll (siehe Abschnitt 2).
+     Als Datenbankserver wird `localhost` eingetragen.
+   - **Nein** auf normalen Arbeitsplätzen. Im nächsten Fenster den **bestehenden Datenbankserver** eintragen
+     (Rechnername oder IP, z. B. `192.168.1.50`, Port `5432`), mit **Verbindung testen** prüfen und
+     **Übernehmen** – oder **Überspringen** und später auf der Anmeldeseite unter **Datenbank → ändern** eintragen.
+4. Programm starten, mit Benutzername und Startpasswort anmelden und ein eigenes Passwort wählen.
 
 Danach gibt es „**AM Auftragsplanung**“ im Startmenü und auf dem Desktop.
 
 **Mehrere PCs ohne Fragen (Skript/Gruppenrichtlinie):**
 ```
-AM-Setup.exe --still                     nur das Programm
-AM-Setup.exe --still --datenbankserver   zusätzlich Ordner „Datenbankserver“
+AM-Setup.exe --still --server dbserver                  Programm, Datenbankserver eintragen
+AM-Setup.exe --still --ziel D:\Programme --server dbserver   in einen anderen Ordner
+AM-Setup.exe --still --datenbankserver                  zusätzlich Ordner „Datenbankserver“
 ```
 
 **Deinstallieren:** Windows-Einstellungen → Apps → „AM Oberflächentechnik – Auftragsplanung“ → Deinstallieren
@@ -60,7 +63,7 @@ Server/NAS (Docker Compose ab 2.23), erreichbar für die Arbeitsplätze auf Port
 
 1. `AM-Setup.exe` auf diesem Rechner ausführen und bei **„Ordner Datenbankserver anlegen?“** **Ja** wählen.
    Der Ordner öffnet sich am Ende automatisch
-   (`%LOCALAPPDATA%\Programs\AM-Oberflaechentechnik\Datenbankserver`).
+   (im Installationsordner, Standard `%LOCALAPPDATA%\Programs\AM-Oberflaechentechnik\Datenbankserver`).
    *Tipp:* Für den Dauerbetrieb den Ordner an einen festen Ort kopieren, z. B. `C:\AM-Datenbank`.
 2. Im Ordner PowerShell öffnen (Explorer-Adresszeile: `powershell` + Enter) und starten:
    ```
