@@ -52,6 +52,17 @@ Ab jetzt kannst du vom Windows-PC aus per SSH arbeiten (PowerShell oder Terminal
 ssh admin@IP-DER-VM
 ```
 
+**„sudo: Befehl nicht gefunden“?** Dann wurde bei der Installation ein Root-Passwort gesetzt. Nachrüsten:
+
+```bash
+su -                      # Root-Passwort eingeben (der Bindestrich ist wichtig)
+apt update && apt install -y sudo
+usermod -aG sudo admin    # eigenen Benutzernamen einsetzen
+exit
+```
+
+Danach einmal ab- und wieder anmelden; `sudo whoami` muss `root` ausgeben.
+
 ## 3. System aktualisieren und Gast-Agent installieren
 
 ```bash
