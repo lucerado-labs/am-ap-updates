@@ -94,7 +94,7 @@ speichern und ausfüllen (oder in Portainer als *Environment variables*). Detail
 
 | | Wie |
 |---|---|
-| **Programm** | prüft regelmäßig, lädt im Hintergrund, spielt **beim nächsten Programmstart** still ein. Danach zeigt es einmal an, was neu ist. |
+| **Programm** | prüft regelmäßig, lädt im Hintergrund, spielt **beim nächsten Programmstart** ein (mit Fortschrittsanzeige) – oder sofort über **Zahnrad → Updates → „Jetzt installieren und neu starten“** (ab 2.6.0). Danach zeigt es einmal an, was neu ist. |
 | **Datenbank** | Dienst `aktualisierung` prüft alle 6 Stunden, **sichert vorher** und spielt neue Versionen in einem Schritt ein. |
 | **Sicherheit** | Jede Version ist mit Ed25519 signiert (`version.json.sig`) und über SHA-256-Prüfsummen (`version.json`) abgesichert. Ohne gültige Signatur wird nichts eingespielt; ältere Versionen nie. |
 
